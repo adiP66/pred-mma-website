@@ -16,12 +16,12 @@
 
 const EVENTS = [
   {
-    name: "UFC Fight Night: Adesanya vs. Magomedov",
+    name: "UFC Fight Night: Adesanya vs. Kopylov",
     date: "2026-12-05",
     location: "Riyadh, Saudi Arabia",
     status: "upcoming",
     fights: [
-      { a: "Israel Adesanya", b: "Shara Magomedov", pA: 52.0, pB: 48.0, oA: -175, oB: +145, me: true, result: null, charts: "fights/ISRAEL ADESANYA_vs_Shara Magomedov" },
+      { a: "Israel Adesanya", b: "Roman Kopylov", pA: 55.9, pB: 44.1, oA: -155, oB: +130, me: true, result: null, charts: "fights/ISRAEL ADESANYA_vs_Roman Kopylov" },
       { a: "Ian Machado Garry", b: "Yaroslav Amosov", pA: 78.1, pB: 21.9, oA: -171, oB: +145, me: false, result: null, charts: "fights/IAN MACHADO GARRY_vs_Yaroslav Amosov" },
       { a: "Luke Riley", b: "Gabriel Santos", pA: 73.5, pB: 26.5, oA: -127, oB: +107, me: false, result: null, charts: "fights/Luke Riley_vs_GABRIEL SANTOS" },
       { a: "Mateusz Rebecki", b: "Elves Brener", pA: 53.6, pB: 46.4, oA: -135, oB: +115, me: false, result: null, charts: "fights/Mateusz Rebecki_vs_ELVES BRENER" },

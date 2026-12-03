@@ -16,17 +16,31 @@
 
 const EVENTS = [
   {
+    name: "UFC Fight Night: Adesanya vs. Magomedov",
+    date: "2026-12-05",
+    location: "Riyadh, Saudi Arabia",
+    status: "upcoming",
+    fights: [
+      { a: "Israel Adesanya", b: "Shara Magomedov", pA: 52.0, pB: 48.0, oA: -175, oB: +145, me: true, result: null, charts: "fights/ISRAEL ADESANYA_vs_Shara Magomedov" },
+      { a: "Ian Machado Garry", b: "Yaroslav Amosov", pA: 78.1, pB: 21.9, oA: -171, oB: +145, me: false, result: null, charts: "fights/IAN MACHADO GARRY_vs_Yaroslav Amosov" },
+      { a: "Luke Riley", b: "Gabriel Santos", pA: 73.5, pB: 26.5, oA: -127, oB: +107, me: false, result: null, charts: "fights/Luke Riley_vs_GABRIEL SANTOS" },
+      { a: "Mateusz Rebecki", b: "Elves Brener", pA: 53.6, pB: 46.4, oA: -135, oB: +115, me: false, result: null, charts: "fights/Mateusz Rebecki_vs_ELVES BRENER" },
+      { a: "Bruno Silva", b: "Jafel Filho", pA: 34.9, pB: 65.1, oA: +110, oB: -130, me: false, result: null, charts: "fights/Bruno Silva_vs_Jafel Filho" },
+      { a: "Marco Tulio", b: "JunYong Park", pA: 66.3, pB: 33.7, oA: -175, oB: +150, me: false, result: null, charts: "fights/Marco Tulio_vs_JUNYONG PARK" }
+    ]
+  },
+  {
     name: "UFC Fight Night: Prochazka vs. Stirling",
     date: "2026-11-21",
     location: "Doha, Qatar",
-    status: "upcoming",
+    status: "completed",
     fights: [
-      { a: "Jiri Prochazka", b: "Navajo Stirling", pA: 28.8, pB: 71.2, oA: +135, oB: -163, me: true, result: null, charts: "fights/Jiri Prochazka_vs_Navajo Stirling" },
-      { a: "Aljamain Sterling", b: "Kevin Vallejos", pA: 21.4, pB: 78.6, oA: +112, oB: -135, me: false, result: null, charts: "fights/Aljamain Sterling_vs_KEVIN VALLEJOS" },
-      { a: "Dan Hooker", b: "Brian Ortega", pA: 74.4, pB: 25.6, oA: -188, oB: +154, me: false, result: null, charts: "fights/DAN HOOKER_vs_BRIAN ORTEGA" },
-      { a: "Kyoji Horiguchi", b: "Asu Almabayev", pA: 31.1, pB: 68.9, oA: -201, oB: +164, me: false, result: null, charts: "fights/Kyoji Horiguchi_vs_Asu Almabayev" },
-      { a: "Shamil Gaziev", b: "Tallison Teixeira", pA: 39.3, pB: 60.7, oA: -202, oB: +165, me: false, result: null, charts: "fights/Shamil Gaziev_vs_Tallison Teixeira" },
-      { a: "Amir Albazi", b: "Alessandro Costa", pA: 52.2, pB: 47.8, oA: -110, oB: -110, me: false, result: null, charts: "fights/AMIR ALBAZI_vs_Alessandro Costa" }
+      { a: "Jiri Prochazka", b: "Navajo Stirling", pA: 28.8, pB: 71.2, oA: +135, oB: -163, me: true, result: "B", charts: "fights/Jiri Prochazka_vs_Navajo Stirling" },
+      { a: "Aljamain Sterling", b: "Kevin Vallejos", pA: 21.4, pB: 78.6, oA: +112, oB: -135, me: false, result: "B", charts: "fights/Aljamain Sterling_vs_KEVIN VALLEJOS" },
+      { a: "Dan Hooker", b: "Brian Ortega", pA: 74.4, pB: 25.6, oA: -188, oB: +154, me: false, result: "A", charts: "fights/DAN HOOKER_vs_BRIAN ORTEGA" },
+      { a: "Kyoji Horiguchi", b: "Asu Almabayev", pA: 31.1, pB: 68.9, oA: -201, oB: +164, me: false, result: "A", charts: "fights/Kyoji Horiguchi_vs_Asu Almabayev" },
+      { a: "Shamil Gaziev", b: "Tallison Teixeira", pA: 39.3, pB: 60.7, oA: -202, oB: +165, me: false, result: "B", charts: "fights/Shamil Gaziev_vs_Tallison Teixeira" },
+      { a: "Amir Albazi", b: "Alessandro Costa", pA: 52.2, pB: 47.8, oA: -110, oB: -110, me: false, result: "A", charts: "fights/AMIR ALBAZI_vs_Alessandro Costa" }
     ]
   },
   {

@@ -1,0 +1,44 @@
+[
+  {
+    "fighter_a": "Israel Adesanya",
+    "fighter_b": "Shara Magomedov",
+    "weight_class": "Middleweight",
+    "scheduled_rounds": 5,
+    "event_date": "2026-12-5"
+  },
+  {
+    "fighter_a": "Ian Machado Garry",
+    "fighter_b": "Yaroslav Amosov",
+    "weight_class": "Welterweight",
+    "scheduled_rounds": 3,
+    "event_date": "2026-12-5"
+  },
+  {
+    "fighter_a": "Luke Riley",
+    "fighter_b": "Gabriel Santos",
+    "weight_class": "Featherweight",
+    "scheduled_rounds": 3,
+    "event_date": "2026-12-5"
+  },
+  {
+    "fighter_a": "Mateusz Rebecki",
+    "fighter_b": "Elves Brener",
+    "weight_class": "Lightweight",
+    "scheduled_rounds": 3,
+    "event_date": "2026-12-5"
+  },
+  {
+    "fighter_a": "Bruno Silva",
+    "fighter_b": "Jafel Filho",
+    "weight_class": "Flyweight",
+    "scheduled_rounds": 3,
+    "event_date": "2026-12-5"
+  },
+  {
+    "fighter_a": "Marco Tulio",
+    "fighter_b": "JunYong Park",
+    "weight_class": "Middleweight",
+    "scheduled_rounds": 3,
+    "event_date": "2026-12-5"
+  }
+]

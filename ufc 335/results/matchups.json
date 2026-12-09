@@ -1,0 +1,37 @@
+[
+  {
+    "fighter_a": "Cody Haddon",
+    "fighter_b": "Chris Gutierrez",
+    "weight_class": "Bantamweight",
+    "scheduled_rounds": 3,
+    "event_date": "2026-12-12"
+  },
+  {
+    "fighter_a": "Chase Hooper",
+    "fighter_b": "Chris Padilla",
+    "weight_class": "Lightweight",
+    "scheduled_rounds": 3,
+    "event_date": "2026-12-12"
+  },
+  {
+    "fighter_a": "Charles Johnson",
+    "fighter_b": "Brandon Moreno",
+    "weight_class": "Flyweight",
+    "scheduled_rounds": 3,
+    "event_date": "2026-12-12"
+  },
+  {
+    "fighter_a": "Alex Pereira",
+    "fighter_b": "Sergei Pavlovich",
+    "weight_class": "Heavyweight",
+    "scheduled_rounds": 3,
+    "event_date": "2026-12-12"
+  },
+  {
+    "fighter_a": "Charles Oliveira",
+    "fighter_b": "Diego Lopes",
+    "weight_class": "Lightweight",
+    "scheduled_rounds": 5,
+    "event_date": "2026-12-12"
+  }
+]

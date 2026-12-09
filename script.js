@@ -16,17 +16,30 @@
 
 const EVENTS = [
   {
+    name: "UFC 335: Oliveira vs. Lopes",
+    date: "2026-12-12",
+    location: "Las Vegas, Nevada, USA",
+    status: "upcoming",
+    fights: [
+      { a: "Charles Oliveira", b: "Diego Lopes", pA: 30.2, pB: 69.8, oA: -155, oB: +130, me: true, result: null, charts: "fights/CHARLES OLIVEIRA_vs_Diego Lopes" },
+      { a: "Alex Pereira", b: "Sergei Pavlovich", pA: 69.6, pB: 30.4, oA: +150, oB: -177, me: false, result: null, charts: "fights/Alex Pereira_vs_Sergei Pavlovich" },
+      { a: "Charles Johnson", b: "Brandon Moreno", pA: 50.9, pB: 49.1, oA: +186, oB: -245, me: false, result: null, charts: "fights/Charles Johnson_vs_BRANDON MORENO" },
+      { a: "Chase Hooper", b: "Chris Padilla", pA: 35.4, pB: 64.6, oA: +185, oB: -225, me: false, result: null, charts: "fights/Chase Hooper_vs_Chris Padilla" },
+      { a: "Cody Haddon", b: "Chris Gutierrez", pA: 83.5, pB: 16.5, oA: -340, oB: +270, me: false, result: null, charts: "fights/Cody Haddon_vs_CHRIS GUTIERREZ" }
+    ]
+  },
+  {
     name: "UFC Fight Night: Adesanya vs. Kopylov",
     date: "2026-12-05",
     location: "Riyadh, Saudi Arabia",
-    status: "upcoming",
+    status: "completed",
     fights: [
-      { a: "Israel Adesanya", b: "Roman Kopylov", pA: 55.9, pB: 44.1, oA: -155, oB: +130, me: true, result: null, charts: "fights/ISRAEL ADESANYA_vs_Roman Kopylov" },
-      { a: "Ian Machado Garry", b: "Yaroslav Amosov", pA: 78.1, pB: 21.9, oA: -171, oB: +145, me: false, result: null, charts: "fights/IAN MACHADO GARRY_vs_Yaroslav Amosov" },
-      { a: "Luke Riley", b: "Gabriel Santos", pA: 73.5, pB: 26.5, oA: -127, oB: +107, me: false, result: null, charts: "fights/Luke Riley_vs_GABRIEL SANTOS" },
-      { a: "Mateusz Rebecki", b: "Elves Brener", pA: 53.6, pB: 46.4, oA: -135, oB: +115, me: false, result: null, charts: "fights/Mateusz Rebecki_vs_ELVES BRENER" },
-      { a: "Bruno Silva", b: "Jafel Filho", pA: 34.9, pB: 65.1, oA: +110, oB: -130, me: false, result: null, charts: "fights/Bruno Silva_vs_Jafel Filho" },
-      { a: "Marco Tulio", b: "JunYong Park", pA: 66.3, pB: 33.7, oA: -175, oB: +150, me: false, result: null, charts: "fights/Marco Tulio_vs_JUNYONG PARK" }
+      { a: "Israel Adesanya", b: "Roman Kopylov", pA: 55.9, pB: 44.1, oA: -155, oB: +130, me: true, result: "B", charts: "fights/ISRAEL ADESANYA_vs_Roman Kopylov" },
+      { a: "Ian Machado Garry", b: "Yaroslav Amosov", pA: 78.1, pB: 21.9, oA: -171, oB: +145, me: false, result: "A", charts: "fights/IAN MACHADO GARRY_vs_Yaroslav Amosov" },
+      { a: "Luke Riley", b: "Gabriel Santos", pA: 73.5, pB: 26.5, oA: -127, oB: +107, me: false, result: "A", charts: "fights/Luke Riley_vs_GABRIEL SANTOS" },
+      { a: "Mateusz Rebecki", b: "Elves Brener", pA: 53.6, pB: 46.4, oA: -135, oB: +115, me: false, result: "B", charts: "fights/Mateusz Rebecki_vs_ELVES BRENER" },
+      { a: "Bruno Silva", b: "Jafel Filho", pA: 34.9, pB: 65.1, oA: +110, oB: -130, me: false, result: "B", charts: "fights/Bruno Silva_vs_Jafel Filho" },
+      { a: "Marco Tulio", b: "JunYong Park", pA: 66.3, pB: 33.7, oA: -175, oB: +150, me: false, result: "B", charts: "fights/Marco Tulio_vs_JUNYONG PARK" }
     ]
   },
   {

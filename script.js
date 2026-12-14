@@ -4,7 +4,7 @@
  * HOW TO ADD AN EVENT:
  *   Push a new object to EVENTS[].
  *   pA/pB = null means "awaiting model output."
- *   result = "A" | "B" | "D" | null (D = draw, null = not yet fought).
+ *   result = "A" | "B" | "D" | "NC" | null (D = draw, NC = no contest, null = not yet fought).
  *   me = true marks the main event (red left bar).
  *   edge = true/false forces the gold +EV border; omit to auto-detect
  *   when the model favorite has +edge vs open odds.
@@ -19,13 +19,13 @@ const EVENTS = [
     name: "UFC 335: Oliveira vs. Lopes",
     date: "2026-12-12",
     location: "Las Vegas, Nevada, USA",
-    status: "upcoming",
+    status: "completed",
     fights: [
-      { a: "Charles Oliveira", b: "Diego Lopes", pA: 30.2, pB: 69.8, oA: -155, oB: +130, me: true, result: null, charts: "fights/CHARLES OLIVEIRA_vs_Diego Lopes" },
-      { a: "Alex Pereira", b: "Sergei Pavlovich", pA: 69.6, pB: 30.4, oA: +150, oB: -177, me: false, result: null, charts: "fights/Alex Pereira_vs_Sergei Pavlovich" },
-      { a: "Charles Johnson", b: "Brandon Moreno", pA: 50.9, pB: 49.1, oA: +186, oB: -245, me: false, result: null, charts: "fights/Charles Johnson_vs_BRANDON MORENO" },
-      { a: "Chase Hooper", b: "Chris Padilla", pA: 35.4, pB: 64.6, oA: +185, oB: -225, me: false, result: null, charts: "fights/Chase Hooper_vs_Chris Padilla" },
-      { a: "Cody Haddon", b: "Chris Gutierrez", pA: 83.5, pB: 16.5, oA: -340, oB: +270, me: false, result: null, charts: "fights/Cody Haddon_vs_CHRIS GUTIERREZ" }
+      { a: "Charles Oliveira", b: "Diego Lopes", pA: 30.2, pB: 69.8, oA: -155, oB: +130, me: true, result: "B", charts: "fights/CHARLES OLIVEIRA_vs_Diego Lopes" },
+      { a: "Alex Pereira", b: "Sergei Pavlovich", pA: 69.6, pB: 30.4, oA: +150, oB: -177, me: false, result: "A", charts: "fights/Alex Pereira_vs_Sergei Pavlovich" },
+      { a: "Charles Johnson", b: "Brandon Moreno", pA: 50.9, pB: 49.1, oA: +186, oB: -245, me: false, result: "B", charts: "fights/Charles Johnson_vs_BRANDON MORENO" },
+      { a: "Chase Hooper", b: "Chris Padilla", pA: 35.4, pB: 64.6, oA: +185, oB: -225, me: false, result: "NC", charts: "fights/Chase Hooper_vs_Chris Padilla" },
+      { a: "Cody Haddon", b: "Chris Gutierrez", pA: 83.5, pB: 16.5, oA: -340, oB: +270, me: false, result: "A", charts: "fights/Cody Haddon_vs_CHRIS GUTIERREZ" }
     ]
   },
   {
@@ -336,8 +336,8 @@ function getBetDecision(f) {
     return { status: "nobet", side, edge, odds, conf, reason: "no edge" };
   }
 
-  // Draw = push, stake refunded
-  if (f.result === "D") {
+  // Draw / No contest = push, stake refunded
+  if (f.result === "D" || f.result === "NC") {
     return { status: "push", side, edge, odds, conf, won: false, profit: 0, stake: 1 };
   }
 
@@ -360,6 +360,7 @@ function computeLiveMetrics(events) {
   const predicted = [];
   const valueBets = [];
   let nDraws = 0;
+  let nNC = 0;
 
   const chrono = [...events].sort((a, b) => new Date(a.date) - new Date(b.date));
 
@@ -368,6 +369,7 @@ function computeLiveMetrics(events) {
     ev.fights.forEach((f, fi) => {
       if (f.pA == null || f.result == null) return;
       if (f.result === "D") { nDraws++; return; }
+      if (f.result === "NC") { nNC++; return; }
 
       const conf = Math.max(f.pA, f.pB);
       const pickA = f.pA >= 50;
@@ -437,6 +439,7 @@ function computeLiveMetrics(events) {
     nPred,
     nCorrect,
     nDraws,
+    nNC,
     accuracy,
     avgConf,
     nBets: valueBets.length,
@@ -505,22 +508,23 @@ function renderDashboard(m) {
   const foot = document.getElementById("dash-footnote");
   if (foot) {
     foot.textContent = m.nPred
-      ? `Live track record · ${m.nPred} graded fights${m.nDraws ? ` · ${m.nDraws} draw excluded` : ""}. ROI / bankroll after more cards.`
+      ? `Live track record · ${m.nPred} graded fights${m.nDraws ? ` · ${m.nDraws} draw excluded` : ""}${m.nNC ? ` · ${m.nNC} no contest excluded` : ""}. ROI / bankroll after more cards.`
       : "Live track record · ROI / bankroll after more graded fights.";
   }
 }
 
 function record(ev) {
   if (ev.status !== "completed") return null;
-  let w = 0, l = 0, d = 0;
+  let w = 0, l = 0, d = 0, nc = 0;
   ev.fights.forEach(f => {
     if (f.result == null || f.pA == null) return;
     if (f.result === "D") { d++; return; }
+    if (f.result === "NC") { nc++; return; }
     const pickA = f.pA >= 50;
     const correct = (pickA && f.result === "A") || (!pickA && f.result === "B");
     correct ? w++ : l++;
   });
-  return { w, l, d };
+  return { w, l, d, nc };
 }
 
 function fightSlug(f) {
@@ -719,7 +723,8 @@ function betBadgeHtml(f, ev) {
     return `<span class="bet-badge bet-loss" title="Model Lost on ${pickName}${edgeStr}">MODEL LOST</span>`;
   }
   if (d.status === "push") {
-    return `<span class="bet-badge bet-nobet" title="Draw — stake refunded">PUSH</span>`;
+    const label = f.result === "NC" ? "No contest — stake refunded" : "Draw — stake refunded";
+    return `<span class="bet-badge bet-nobet" title="${label}">PUSH</span>`;
   }
   const why = d.reason === "no odds" ? "No open odds" : "No +EV on model favorite";
   return `<span class="bet-badge bet-nobet" title="${why}">NO BET</span>`;
@@ -755,6 +760,7 @@ function renderFight(f, ev, idx) {
   if (f.result === "A") { resA = '<span class="result-w">W</span>'; resB = '<span class="result-l">L</span>'; }
   if (f.result === "B") { resA = '<span class="result-l">L</span>'; resB = '<span class="result-w">W</span>'; }
   if (f.result === "D") { resA = '<span class="result-d">D</span>'; resB = '<span class="result-d">D</span>'; }
+  if (f.result === "NC") { resA = '<span class="result-nc">NC</span>'; resB = '<span class="result-nc">NC</span>'; }
 
   const badge = betBadgeHtml(f, ev);
 
@@ -792,7 +798,7 @@ function renderFight(f, ev, idx) {
 function renderEvent(ev, isFirst) {
   const rec = record(ev);
   const recStr = rec
-    ? `${rec.w}W-${rec.l}L${rec.d ? `-${rec.d}D` : ""}`
+    ? `${rec.w}W-${rec.l}L${rec.d ? `-${rec.d}D` : ""}${rec.nc ? `-${rec.nc}NC` : ""}`
     : `${ev.fights.length} fights`;
   const tagCls = ev.status === "upcoming" ? "tag-upcoming" : "tag-completed";
 
